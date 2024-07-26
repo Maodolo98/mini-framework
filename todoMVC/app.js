@@ -6,13 +6,13 @@ import fw from "./fwinstance.js";
 const App = (attrs = {}, children = []) =>
     fw.dom.createVirtualNode("section", {
         attrs: {
-            ...attrs,
+            ...attrs, // Fusionne les attributs passés en paramètre
         },
-        children,
+        children, // Ajoute les enfants passés en paramètre
     });
 
-// Set up the application with imported components
+// Configure l'application avec les composants importés
 const myApp = App({ id: "app", class: "todoapp" }, [Header, ToDo, Footer]);
 
-// Mount the application to the DOM
+// Monte l'application dans le DOM
 fw.dom.mount(document.getElementById("app"), myApp);

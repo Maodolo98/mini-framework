@@ -1,43 +1,47 @@
-import fw from "../fwinstance.js";
-import { uuidv4 } from "../utils.js";
+import fw from "../fwinstance.js"; // Importer l'instance du framework
+import { uuidv4 } from "../utils.js"; // Importer la fonction pour générer des UUID
 
+// Fonction pour créer un élément <input> virtuel
 const Input = (attrs = {}, children = [], listeners = {}) =>
     fw.dom.createVirtualNode("input", {
         attrs: {
-            ...attrs,
+            ...attrs, // Attributs de l'élément <input>
         },
         children,
-        listeners,
+        listeners, // Écouteurs d'événements pour l'élément <input>
     });
 
-// Export the virtual node with values from the state
+// Exporter le nœud virtuel <input> avec des valeurs définies et un gestionnaire d'événements
 export default Input(
     {
-        id: "todo-input",
-        class: "new-todo",
-        placeholder: "what needs to be done?",
-        style: "background: none",
+        id: "todo-input", // ID de l'élément
+        class: "new-todo", // Classe CSS de l'élément
+        placeholder: "what needs to be done?", // Texte d'espace réservé
+        style: "background: none", // Style en ligne pour l'élément
     },
-    [""],
+    [""], // Valeur initiale de l'élément
     {
         keydown: (e) => {
-            var inputValue = document.getElementById("todo-input").value;
-            if ((e.code === "Enter" || e.code === "NumpadEnter") && inputValue != "") {
+            // Gestionnaire d'événement pour la touche "keydown"
+            var inputValue = document.getElementById("todo-input").value; // Obtenir la valeur du champ de saisie
+
+            if ((e.code === "Enter" || e.code === "NumpadEnter") && inputValue !== "") {
+                // Vérifier si la touche pressée est "Enter" ou "NumpadEnter" et si la valeur n'est pas vide
                 let item = {
-                    id: uuidv4(),
-                    title: inputValue,
-                    completed: false,
+                    id: uuidv4(), // Générer un nouvel UUID pour l'élément
+                    title: inputValue, // Titre de l'élément basé sur la valeur du champ de saisie
+                    completed: false, // Marquer l'élément comme non complété
                 };
 
-                document.getElementById("todo-input").value = "";
+                document.getElementById("todo-input").value = ""; // Réinitialiser le champ de saisie
 
-                let { items } = fw.state.getState();
+                let { items } = fw.state.getState(); // Obtenir l'état actuel des éléments
 
-                items.push(item);
+                items.push(item); // Ajouter le nouvel élément à la liste des éléments
 
-                fw.state.setState({ items });
+                fw.state.setState({ items }); // Mettre à jour l'état avec les nouveaux éléments
 
-                fw.events.notify("stateChange");
+                fw.events.notify("stateChange"); // Notifier les abonnés que l'état a changé
             }
         },
     }

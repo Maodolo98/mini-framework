@@ -1,38 +1,40 @@
 import MiniFramework from "../framework/mini-framework.js";
 
-// Define the configuration for the application
+// Définir la configuration pour l'application
 let items = [];
 let currentRoute = {};
 
+// Récupérer les éléments stockés dans le localStorage
 let storedItems = JSON.parse(localStorage.getItem("items"));
 
 if (storedItems != null && storedItems instanceof Array) {
-  items = storedItems;
+  items = storedItems; // Si des éléments sont stockés et qu'il s'agit d'un tableau, les utiliser comme éléments initiaux
 }
 
 const config = {
   initialState: {
-    // Initial state for the application
+    // État initial pour l'application
     items,
     currentRoute,
   },
   routes: [
-    // Routing information
+    // Informations de routage
     {
-      path: "/",
-      component: "All",
+      path: "/", // Chemin racine
+      component: "All", // Composant à rendre pour ce chemin
     },
     {
-      path: "/active",
-      component: "Active",
+      path: "/active", // Chemin pour les éléments actifs
+      component: "Active", // Composant à rendre pour les éléments actifs
     },
     {
-      path: "/completed",
-      component: "Completed",
+      path: "/completed", // Chemin pour les éléments complétés
+      component: "Completed", // Composant à rendre pour les éléments complétés
     },
   ],
 };
 
+// Créer une instance du MiniFramework avec la configuration définie
 const fw = new MiniFramework(config);
 
-export default fw;
+export default fw; // Exporter l'instance du framework pour l'utiliser ailleurs dans l'application

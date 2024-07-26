@@ -1,6 +1,7 @@
-import fw from "../fwinstance.js";
-import Input from "./input.js";
+import fw from "../fwinstance.js"; // Importer l'instance du framework
+import Input from "./input.js"; // Importer le composant d'entrée (champ de saisie)
 
+// Fonction pour créer un élément <h1> virtuel
 const H1 = (attrs = {}, children = []) =>
     fw.dom.createVirtualNode("h1", {
         attrs: {
@@ -9,6 +10,7 @@ const H1 = (attrs = {}, children = []) =>
         children,
     });
 
+// Fonction pour créer un élément <header> virtuel
 const MyHeader = (attrs = {}, children = []) =>
     fw.dom.createVirtualNode("header", {
         attrs: {
@@ -17,5 +19,6 @@ const MyHeader = (attrs = {}, children = []) =>
         children,
     });
 
-// Export the virtual node with values from the state
+// Exporter le composant Header avec les valeurs définies
+// Le Header contient un élément <h1> avec le texte "todos" et le composant d'entrée
 export const Header = MyHeader({ class: "header" }, [H1({}, ["todos"]), Input]);

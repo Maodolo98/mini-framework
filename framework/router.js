@@ -1,46 +1,44 @@
 export default class Router {
   constructor(routes, stateManager, eventsManager) {
-    this.routes = routes; // Pre-defined routes configuration
-    this.stateManager = stateManager; // Reference to the state manager
-    this.eventsManager = eventsManager; // Reference to the events manager
+    this.routes = routes; // Configuration des routes pré-définies
+    this.stateManager = stateManager; // Référence au gestionnaire d'état
+    this.eventsManager = eventsManager; // Référence au gestionnaire d'événements
 
-    // Initialization of routes and potentially setting
-    // up listeners for URL changes
+    // Initialisation des routes et potentiellement configuration
+    // des écouteurs pour les changements d'URL
     window.addEventListener("hashchange", this.handleHashChange.bind(this));
   }
 
   /**
-   * Navigate to a different path.
+   * Naviguer vers un chemin différent.
    *
-   * @param {string} path
+   * @param {string} path - Le chemin vers lequel naviguer
    * @memberof Router
    */
   navigate(path) {
-    // Logic to navigate to a different path,
-    // updating the state and UI as necessary
-    window.location.hash = path;
+    // Logique pour naviguer vers un chemin différent,
+    // en mettant à jour l'état et l'interface utilisateur si nécessaire
+    window.location.hash = path; // Met à jour le hash de l'URL
   }
 
   /**
-   * Handle URL hash changes.
+   * Gérer les changements de hash dans l'URL.
    *
    * @memberof Router
    */
   handleHashChange() {
-    const path = window.location.hash.slice(1); // Remove the '#' symbol
-    // Step 3: Resolve Route
+    const path = window.location.hash.slice(1); // Supprime le symbole '#' du hash
+    // Étape 3 : Résoudre la route
     const matchingRoute = this.routes.find((route) => route.path === path);
 
     if (matchingRoute) {
-      // Step 4: Update State
+      // Étape 4 : Mettre à jour l'état
       this.stateManager.setState({ currentRoute: matchingRoute });
-      // Step 5: Notify Subscribers
+      // Étape 5 : Notifier les abonnés
       this.eventsManager.notify("routeChange");
     } else {
-      // give error 404
+      // Donne une erreur 404
       window.location = "404";
     }
   }
-
-  // ... other routing methods
 }

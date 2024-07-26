@@ -1,38 +1,38 @@
 export default class StateManager {
     constructor(initialState) {
-        this.state = initialState || {}; // Initializing the state with the provided initial state
+        this.state = initialState || {}; // Initialiser l'état avec l'état initial fourni ou un objet vide
 
-        // Other setup for state management, like setting up 
-        // listeners for state changes
+        // Autres configurations pour la gestion de l'état, comme la configuration
+        // des écouteurs pour les changements d'état
     }
 
     /**
-     * Update the state.
+     * Mettre à jour l'état.
      * 
-     * @param {object} newState
+     * @param {object} newState - Le nouvel état à fusionner avec l'état actuel
      * @memberof StateManager
      */
     setState(newState) {
+        // Fusionne le nouvel état avec l'état actuel
         this.state = { ...this.state, ...newState };
 
+        // Sauvegarde chaque clé du nouvel état dans le localStorage
         for (const key in newState) {
-            localStorage.setItem(key, JSON.stringify(newState[key]))
+            localStorage.setItem(key, JSON.stringify(newState[key]));
         }
 
-        // Logic to update the state, ensuring it’s done 
-        // in an organized and traceable manner
+        // Logique pour mettre à jour l'état, en s'assurant que cela se fait
+        // de manière organisée et traçable
     }
 
     /**
-     * Retrieve the current state.
+     * Récupérer l'état actuel.
      * 
-     * @returns {object} state
+     * @returns {object} state - L'état actuel
      * @memberof StateManager
      */
     getState() {
-        // Logic to retrieve the current state
+        // Logique pour récupérer l'état actuel
         return this.state;
     }
-
-    // ... other state management methods
 }

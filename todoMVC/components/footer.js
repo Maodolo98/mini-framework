@@ -1,10 +1,12 @@
-import fw from "../fwinstance.js";
-import { filters } from "./filters.js";
-import ClearCompleteButton from "./clear_complete_button.js";
+import fw from "../fwinstance.js"; // Importer l'instance du framework
+import { filters } from "./filters.js"; // Importer le composant de filtres
+import ClearCompleteButton from "./clear_complete_button.js"; // Importer le bouton pour effacer les éléments complétés
 
+// Récupérer les éléments de l'état actuel
 let { items } = fw.state.getState();
-let newItemsDone = items.filter((el) => !el.completed);
+let newItemsDone = items.filter((el) => !el.completed); // Filtrer les éléments non complétés
 
+// Fonction pour créer un élément <footer> virtuel
 const MyFooter = (attrs = {}, children = []) =>
   fw.dom.createVirtualNode("footer", {
     attrs: {
@@ -13,6 +15,7 @@ const MyFooter = (attrs = {}, children = []) =>
     children,
   });
 
+// Fonction pour créer un élément <span> virtuel
 const Span = (attrs = {}, children = [], listeners) =>
   fw.dom.createVirtualNode("span", {
     attrs: {
@@ -22,34 +25,41 @@ const Span = (attrs = {}, children = [], listeners) =>
     listeners,
   });
 
+// Créer un élément <span> pour afficher le nombre d'éléments restants
 const itemsToDo = Span({ id: "todo-count", class: "todo-count" }, [
   `Items left: ${newItemsDone.length}`,
 ]);
 
+// Fonction pour mettre à jour le pied de page lorsque l'état change
 function handleStateUpdate() {
-  // Subscribe to State Change
+  // Souscrire aux changements d'état
   let newState = fw.state.getState();
   let newItems = newState.items;
 
+  // Filtrer les éléments non complétés
   let newItemsDone = newItems.filter((el) => !el.completed);
 
+  // Créer un nouvel élément <span> avec le nombre mis à jour d'éléments restants
   const newItemsToDo = Span({ id: "todo-count", class: "todo-count" }, [
     `Items left: ${newItemsDone.length}`,
   ]);
 
-  // Calculate differences
+  // Calculer les différences entre l'ancien et le nouveau contenu
   const patch = fw.dom.diff(itemsToDo, newItemsToDo);
 
-  // Apply differences to update the actual DOM
+  // Appliquer les différences pour mettre à jour le DOM réel
   const actualDOMNode = document.getElementById("todo-count");
   patch(actualDOMNode);
 
+  // Mettre à jour la variable items et le contenu de l'élément <span> dans le virtual DOM
   items = newItems;
   itemsToDo.children = newItemsToDo.children;
 }
 
+// Souscrire à l'événement "stateChange" pour appeler handleStateUpdate
 fw.events.subscribe("stateChange", handleStateUpdate);
 
+// Créer le pied de page avec les éléments suivants : le nombre d'éléments restants, les filtres, et le bouton pour effacer les éléments complétés
 export const Footer = MyFooter({ class: "footer", style: "display: block;" }, [
   itemsToDo,
   filters,

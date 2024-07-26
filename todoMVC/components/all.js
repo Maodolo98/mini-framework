@@ -1,9 +1,11 @@
-import fw from "../fwinstance.js";
-import LiCheckbox from "./li_checkbox.js";
-import DeleteButton from "./delete_button.js";
+import fw from "../fwinstance.js"; // Importer l'instance du framework
+import LiCheckbox from "./li_checkbox.js"; // Importer le composant de case à cocher
+import DeleteButton from "./delete_button.js"; // Importer le bouton de suppression
 
+// Récupérer les éléments de l'état du framework
 let { items } = fw.state.getState();
 
+// Fonction pour créer un élément <ul> virtuel
 export const Ul = (attrs = {}, children = []) =>
   fw.dom.createVirtualNode("ul", {
     attrs: {
@@ -12,6 +14,7 @@ export const Ul = (attrs = {}, children = []) =>
     children,
   });
 
+// Fonction pour créer un élément <div> virtuel
 const LiDiv = (attrs = {}, children = []) =>
   fw.dom.createVirtualNode("div", {
     attrs: {
@@ -20,6 +23,7 @@ const LiDiv = (attrs = {}, children = []) =>
     children,
   });
 
+// Fonction pour créer un élément <li> virtuel
 export const Li = (attrs = {}, children = []) =>
   fw.dom.createVirtualNode("li", {
     attrs: {
@@ -28,36 +32,39 @@ export const Li = (attrs = {}, children = []) =>
     children,
   });
 
+// Fonction pour gérer le double-clic sur le label
 const handleDoubleClick = (e) => {
-  const label = e.target;
-  label.style.display = "none";
+  const label = e.target; // Le label cliqué
+  label.style.display = "none"; // Cacher le label
 
-  const input = document.createElement("input");
-  input.value = label.textContent;
-  input.classList.add("edit");
+  const input = document.createElement("input"); // Créer un nouvel élément input
+  input.value = label.textContent; // Remplir l'input avec le texte du label
+  input.classList.add("edit"); // Ajouter une classe à l'input
 
-  const liElement = label.closest("li");
-  liElement.classList.add("editing");
+  const liElement = label.closest("li"); // Trouver l'élément <li> contenant le label
+  liElement.classList.add("editing"); // Ajouter une classe à l'élément <li>
 
-  liElement.appendChild(input);
+  liElement.appendChild(input); // Ajouter l'input à l'élément <li>
 
-  input.focus();
+  input.focus(); // Mettre le focus sur l'input
 
   let inputReplaced = false;
   let originalText = label.textContent;
 
   const itemId = label.id;
 
+  // Gestion des événements sur l'input
   input.onkeydown = function (event) {
     if (event.key === "Enter" && !inputReplaced) {
-      label.textContent = this.value;
-      label.style.display = "";
-      this.style.display = "none";
+      label.textContent = this.value; // Mettre à jour le texte du label
+      label.style.display = ""; // Montrer le label
+      this.style.display = "none"; // Cacher l'input
       inputReplaced = true;
 
       const newTitle = this.value;
 
       if (newTitle !== originalText) {
+        // Mettre à jour le titre de l'élément dans la liste
         items = items.map((item) => {
           if (item.id === itemId) {
             return { ...item, title: newTitle };
@@ -65,7 +72,7 @@ const handleDoubleClick = (e) => {
           return item;
         });
 
-        fw.state.setState({ items });
+        fw.state.setState({ items }); // Mettre à jour l'état du framework
       }
 
       input.classList.remove("edit");
@@ -78,7 +85,7 @@ const handleDoubleClick = (e) => {
     if (!inputReplaced) {
       label.textContent = newTitle;
       label.style.display = "";
-      this.remove();
+      this.remove(); // Supprimer l'input
     }
 
     liElement.classList.remove("editing");
@@ -97,6 +104,7 @@ const handleDoubleClick = (e) => {
   };
 };
 
+// Fonction pour créer un élément <label> virtuel
 const Label = (attrs = {}, children = [], listeners = {}) =>
   fw.dom.createVirtualNode("label", {
     attrs: {
@@ -106,6 +114,7 @@ const Label = (attrs = {}, children = [], listeners = {}) =>
     listeners,
   });
 
+// Fonction pour créer le modèle de liste
 const ListTemplate = (arr) =>
   Ul(
     { id: "items", class: "todo-list" },
@@ -114,28 +123,29 @@ const ListTemplate = (arr) =>
         { id: item.id, class: item.completed ? "completed" : item.class },
         [
           LiDiv({ class: "view" }, [
-            LiCheckbox(item.id),
+            LiCheckbox(item.id), // Ajouter la case à cocher
             Label({ id: item.id }, [item.title], {
-              dblclick: handleDoubleClick,
+              dblclick: handleDoubleClick, // Ajouter un gestionnaire d'événement pour le double-clic
             }),
-            DeleteButton(item.id),
+            DeleteButton(item.id), // Ajouter le bouton de suppression
           ]),
         ]
       );
     })
   );
 
+// Fonction pour appliquer les différences au DOM
 const DiffApply = (arr) => {
   const newList = ListTemplate(arr);
 
-  // Calculate differences
+  // Calculer les différences
   const patch = fw.dom.diff(All, newList);
 
-  // Apply differences to update the actual DOM
+  // Appliquer les différences pour mettre à jour le DOM réel
   const actualDOMNode = document.getElementById("items");
   patch(actualDOMNode);
 
-  // Also update the checkboxes as they will not be patched
+  // Mettre à jour les cases à cocher car elles ne sont pas patchées
   let domCheckboxes = document.getElementsByClassName("toggle");
   for (let checkbox of domCheckboxes) {
     let itemId = checkbox.dataset.id;
@@ -143,17 +153,18 @@ const DiffApply = (arr) => {
       return obj.id === itemId;
     });
     if (result.length === 0) {
-      // skip if the item is not found (filtered out)
+      // Ignorer si l'élément n'est pas trouvé (filtré)
       continue;
     }
     let item = result[0];
     checkbox.checked = item.completed;
   }
 
-  // Update the virtual node with the new values
+  // Mettre à jour le noeud virtuel avec les nouvelles valeurs
   All.children = newList.children;
 };
 
+// S'abonner aux changements d'état pour mettre à jour la liste
 fw.events.subscribe("stateChange", () => {
   let { items: newItems } = fw.state.getState();
 
@@ -162,12 +173,14 @@ fw.events.subscribe("stateChange", () => {
   items = newItems;
 });
 
+// S'abonner aux changements de route pour mettre à jour la liste
 fw.events.subscribe("routeChange", () => {
   let { items } = fw.state.getState();
   
   DiffApply(filteredItems(items));
 });
 
+// Fonction pour filtrer les éléments en fonction de la route actuelle
 const filteredItems = (items) => {
   let { currentRoute } = fw.state.getState();
   switch (currentRoute.component) {
@@ -180,4 +193,5 @@ const filteredItems = (items) => {
   }
 }
 
+// Créer le modèle de liste initial avec les éléments
 export const All = ListTemplate(items);
