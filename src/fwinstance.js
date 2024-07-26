@@ -1,4 +1,4 @@
-import MiniFramework from "../framework/mini-framework.js";
+import MiniFramework from "../my_framework/mini-framework.js";
 
 // Définir la configuration pour l'application
 let items = [];
