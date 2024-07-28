@@ -56,12 +56,12 @@ const handleDoubleClick = (e) => {
   // Gestion des événements sur l'input
   input.onkeydown = function (event) {
     if (event.key === "Enter" && !inputReplaced) {
-      label.textContent = this.value; // Mettre à jour le texte du label
+      label.textContent = this.value.trim(); // Mettre à jour le texte du label
       label.style.display = ""; // Montrer le label
       this.style.display = "none"; // Cacher l'input
       inputReplaced = true;
 
-      const newTitle = this.value;
+      const newTitle = this.value.trim();
 
       if (newTitle !== originalText) {
         // Mettre à jour le titre de l'élément dans la liste
@@ -80,7 +80,7 @@ const handleDoubleClick = (e) => {
   };
 
   input.onblur = function () {
-    const newTitle = this.value;
+    const newTitle = this.value.trim();
 
     if (!inputReplaced) {
       label.textContent = newTitle;

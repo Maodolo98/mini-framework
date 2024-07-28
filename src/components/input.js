@@ -23,7 +23,7 @@ export default Input(
     {
         keydown: (e) => {
             // Gestionnaire d'événement pour la touche "keydown"
-            var inputValue = document.getElementById("todo-input").value; // Obtenir la valeur du champ de saisie
+            var inputValue = document.getElementById("todo-input").value.trim(); // Obtenir la valeur du champ de saisie
 
             if ((e.code === "Enter" || e.code === "NumpadEnter") && inputValue !== "") {
                 // Vérifier si la touche pressée est "Enter" ou "NumpadEnter" et si la valeur n'est pas vide
