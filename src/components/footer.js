@@ -54,14 +54,28 @@ function handleStateUpdate() {
   // Mettre à jour la variable items et le contenu de l'élément <span> dans le virtual DOM
   items = newItems;
   itemsToDo.children = newItemsToDo.children;
+
+  // Afficher ou cacher le pied de page en fonction du nombre d'éléments
+  const footer = document.querySelector(".footer");
+  if (newItems.length >= 1) {
+    footer.style.display = "block";
+  } else {
+    footer.style.display = "none";
+  }
 }
 
 // Souscrire à l'événement "stateChange" pour appeler handleStateUpdate
 fw.events.subscribe("stateChange", handleStateUpdate);
 
 // Créer le pied de page avec les éléments suivants : le nombre d'éléments restants, les filtres, et le bouton pour effacer les éléments complétés
-export const Footer = MyFooter({ class: "footer", style: "display: block;" }, [
-  itemsToDo,
-  filters,
-  ClearCompleteButton,
-]);
+export const Footer = (items.length >= 1)
+  ? MyFooter({ class: "footer", style: "display: block;" }, [
+      itemsToDo,
+      filters,
+      ClearCompleteButton,
+    ])
+  : MyFooter({ class: "footer", style: "display: none;" }, [
+      itemsToDo,
+      filters,
+      ClearCompleteButton,
+    ]);
