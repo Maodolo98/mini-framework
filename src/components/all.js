@@ -74,7 +74,7 @@ const handleDoubleClick = (e) => {
   // Gestion des événements sur l'input
   input.onkeydown = function (event) {
     if (event.key === "Enter" && !inputReplaced) {
-      const newTitle = this.value.trim();
+      const newTitle = this.value;
       updateItem(newTitle);
       inputReplaced = true;
     }
@@ -84,20 +84,6 @@ const handleDoubleClick = (e) => {
     const newTitle = this.value;
     if (!inputReplaced) {
       updateItem(newTitle);
-  };
-
-    liElement.classList.remove("editing");
-    input.classList.remove("edit");
-
-    if (newTitle !== originalText) {
-      items = items.map((item) => {
-        if (item.id === itemId) {
-          return { ...item, title: newTitle };
-        }
-        return item;
-      });
-
-      fw.state.setState({ items });
     }
   };
 };
@@ -183,13 +169,13 @@ const filteredItems = (items) => {
   let { currentRoute } = fw.state.getState();
   switch (currentRoute.component) {
     case "Active":
-      return items.filter((item) => item.completed === false);
+      return items.filter((item) => !item.completed);
     case "Completed":
-      return items.filter((item) => item.completed === true);
+      return items.filter((item) => item.completed);
     default:
       return items;
   }
 }
 
 // Créer le modèle de liste initial avec les éléments
-export const All = ListTemplate(items);
+export const All = ListTemplate(filteredItems(items));
