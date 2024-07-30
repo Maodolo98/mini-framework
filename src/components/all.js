@@ -53,40 +53,38 @@ const handleDoubleClick = (e) => {
 
   const itemId = label.id;
 
+  const updateItem = (newTitle) => {
+    if (newTitle.trim().length >= 2) {
+      label.textContent = newTitle;
+      items = items.map((item) => {
+        if (item.id === itemId) {
+          return { ...item, title: newTitle };
+        }
+        return item;
+      });
+      fw.state.setState({ items });
+    } else {
+      label.textContent = originalText;
+    }
+    label.style.display = "";
+    input.remove();
+    liElement.classList.remove("editing");
+  };
+
   // Gestion des événements sur l'input
   input.onkeydown = function (event) {
     if (event.key === "Enter" && !inputReplaced) {
-      label.textContent = this.value.trim(); // Mettre à jour le texte du label
-      label.style.display = ""; // Montrer le label
-      this.style.display = "none"; // Cacher l'input
-      inputReplaced = true;
-
       const newTitle = this.value.trim();
-
-      if (newTitle !== originalText) {
-        // Mettre à jour le titre de l'élément dans la liste
-        items = items.map((item) => {
-          if (item.id === itemId) {
-            return { ...item, title: newTitle };
-          }
-          return item;
-        });
-
-        fw.state.setState({ items }); // Mettre à jour l'état du framework
-      }
-
-      input.classList.remove("edit");
+      updateItem(newTitle);
+      inputReplaced = true;
     }
   };
 
   input.onblur = function () {
-    const newTitle = this.value.trim();
-
+    const newTitle = this.value;
     if (!inputReplaced) {
-      label.textContent = newTitle;
-      label.style.display = "";
-      this.remove(); // Supprimer l'input
-    }
+      updateItem(newTitle);
+  };
 
     liElement.classList.remove("editing");
     input.classList.remove("edit");
