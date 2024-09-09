@@ -1,7 +1,7 @@
 import { Footer } from "./components/footer.js";
 import { Header } from "./components/header.js";
 import { ToDo } from "./components/todos.js";
-import fw from "./fwinstance.js";
+import fw from "./instance.js";
 
 const App = (attrs = {}, children = []) =>
     fw.dom.createVirtualNode("section", {

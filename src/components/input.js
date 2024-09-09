@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 import { uuidv4 } from "../utils.js"; // Importer la fonction pour générer des UUID
 
 // Fonction pour créer un élément <input> virtuel

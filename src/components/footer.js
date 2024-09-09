@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 import { filters } from "./filters.js"; // Importer le composant de filtres
 import ClearCompleteButton from "./clear_complete_button.js"; // Importer le bouton pour effacer les éléments complétés
 

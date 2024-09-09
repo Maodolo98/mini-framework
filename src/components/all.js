@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 import LiCheckbox from "./li_checkbox.js"; // Importer le composant de case à cocher
 import DeleteButton from "./delete_button.js"; // Importer le bouton de suppression
 

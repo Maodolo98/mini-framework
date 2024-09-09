@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 
 // Fonction pour gérer le clic sur le bouton
 const handleClick = () => {

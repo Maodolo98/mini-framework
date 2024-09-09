@@ -1,5 +1,5 @@
 import { All } from "./all.js";
-import fw from "../fwinstance.js";
+import fw from "../instance.js";
 
 let { items } = fw.state.getState();
 

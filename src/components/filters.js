@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 import { Li, Ul } from "./all.js"; // Importer les composants Li et Ul depuis le fichier all.js
 
 // Fonction pour créer un élément <a> virtuel

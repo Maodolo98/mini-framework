@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 
 // Créer un composant fonctionnel pour la case à cocher
 const LiCheckbox = (itemId) => {

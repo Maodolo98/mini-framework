@@ -1,4 +1,4 @@
-import fw from "../fwinstance.js"; // Importer l'instance du framework
+import fw from "../instance.js"; // Importer l'instance du framework
 
 // Fonction pour créer un bouton de suppression pour un élément donné
 const DeleteButton = (itemId) => {
