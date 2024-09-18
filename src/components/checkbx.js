@@ -7,13 +7,6 @@ const LiCheckbox = (itemId) => {
         const clickedId = e.target.dataset.id; // ID de l'élément cliqué
         const checked = e.target.checked; // État de la case (cochée ou non)
 
-        // Non nécessaire, car nous utilisons l'état pour mettre à jour le DOM
-        /* if (checked) {
-            e.target.parentElement.parentElement.classList.add("completed");
-        } else {
-            e.target.parentElement.parentElement.classList.remove("completed");
-        } */
-
         // Obtenir la liste des éléments depuis l'état
         let { items } = fw.state.getState();
 
