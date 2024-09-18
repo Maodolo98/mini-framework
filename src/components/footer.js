@@ -1,6 +1,6 @@
 import fw from "../instance.js"; // Importer l'instance du framework
 import { filters } from "./filters.js"; // Importer le composant de filtres
-import ClearCompleteButton from "./clear_complete_button.js"; // Importer le bouton pour effacer les éléments complétés
+import ClearCompleteButton from "./clear_all.js"; // Importer le bouton pour effacer les éléments complétés
 
 // Récupérer les éléments de l'état actuel
 let { items } = fw.state.getState();

@@ -217,10 +217,10 @@ The todoMVC project is in the `todoMVC` folder. It has the following structure:
 - `fwinstance.js`: the framework instance that is shared between the files of the todoMVC app
 - `components\`: the components folder for the todoMVC app
 
-The app and the components must import the framework instance from `fwinstance.js` to use the framework.
+The app and the components must import the framework instance from `instance.js` to use the framework.
 
 ### Server
 
-The server is in the `server.js` file. It serves the `.html` and `.css` files in the the respective folder referenced in the url. It is a simple server that is not meant to be used in production. It is only meant to serve the files in this project.
+The server is in the `main.js` file. It serves the `.html` and `.css` files in the the respective folder referenced in the url. It is a simple server that is not meant to be used in production. It is only meant to serve the files in this project.
 
 

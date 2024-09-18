@@ -25,7 +25,7 @@ export default Input(
             // Gestionnaire d'événement pour la touche "keydown"
             var inputValue = document.getElementById("todo-input").value.trim(); // Obtenir la valeur du champ de saisie
 
-            if ((e.code === "Enter" || e.code === "NumpadEnter") && inputValue.length >= 2) {
+            if ((e.code === "Enter" || e.code === "NumpadEnter") && inputValue.length >= 1) {
                 // Vérifier si la touche pressée est "Enter" ou "NumpadEnter" et si la valeur n'est pas vide et a au moins 2 caractères
                 let item = {
                     id: uuidv4(), // Générer un nouvel UUID pour l'élément

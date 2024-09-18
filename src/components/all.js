@@ -1,6 +1,6 @@
 import fw from "../instance.js"; // Importer l'instance du framework
-import LiCheckbox from "./li_checkbox.js"; // Importer le composant de case à cocher
-import DeleteButton from "./delete_button.js"; // Importer le bouton de suppression
+import LiCheckbox from "./checkbx.js"; // Importer le composant de case à cocher
+import DeleteButton from "./delete.js"; // Importer le bouton de suppression
 
 // Récupérer les éléments de l'état du framework
 let { items } = fw.state.getState();
