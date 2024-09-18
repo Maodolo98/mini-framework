@@ -7,7 +7,7 @@ A project that implements Abstracting the DOM Routing System, State Management a
 
 Before running, install the todoMVC css dependency with `npm install`.
 
-To start the todoMVC app, run `npm start`. This will launch a simple http server that serves `http://localhost:8080` in your browser.
+To start the todoMVC app, run `npm start`. This will launch a simple http server that serves `http://localhost:2708` in your browser.
 
 # Framework Documentation
 
@@ -214,7 +214,7 @@ The framework is in the `framework` folder. It has the following structure:
 The todoMVC project is in the `todoMVC` folder. It has the following structure:
 
 - `app.js`: the main script file that runs the todoMVC app
-- `fwinstance.js`: the framework instance that is shared between the files of the todoMVC app
+- `instance.js`: the framework instance that is shared between the files of the todoMVC app
 - `components\`: the components folder for the todoMVC app
 
 The app and the components must import the framework instance from `instance.js` to use the framework.
