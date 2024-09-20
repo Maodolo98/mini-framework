@@ -1,7 +1,7 @@
-import StateManager from './state.js';
-import Router from './router.js';
-import EventManager from './events.js';
-import DOMAbstraction from './dom.js';
+import StateManager from './state/state.js';
+import Router from './router/router.js';
+import EventManager from './events/events.js';
+import DOMAbstraction from './dome/dom.js';
 
 export default class MiniFramework {
     /**

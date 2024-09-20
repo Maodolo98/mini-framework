@@ -1,4 +1,4 @@
-import fw from "../instance.js"; // Importer l'instance du framework
+import fw from "../appConfig.js"; // Importer l'instance du framework
 import Input from "./input.js"; // Importer le composant d'entrée (champ de saisie)
 
 // Fonction pour créer un élément <h1> virtuel

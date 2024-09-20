@@ -1,6 +1,6 @@
-import fw from "../instance.js"; // Importer l'instance du framework
-import { filters } from "./filters.js"; // Importer le composant de filtres
-import ClearCompleteButton from "./clear_all.js"; // Importer le bouton pour effacer les éléments complétés
+import fw from "../appConfig.js"; // Importer l'instance du framework
+import { filters, ToDo } from "./todoComponent.js"; // Importer le composant de filtres
+import { ClearCompleteButton, DeleteButton, LiCheckbox } from "./todoAction.js"; // Importer le bouton pour effacer les éléments complétés
 
 // Récupérer les éléments de l'état actuel
 let { items } = fw.state.getState();

@@ -1,4 +1,4 @@
-import { zip } from "./utils.js";
+import { zip } from "../state/utils.js";
 
 
 // Initialisation de l'abstraction du DOM,

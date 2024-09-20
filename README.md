@@ -25,7 +25,7 @@ To start the todoMVC app, run `npm start`. This will launch a simple http server
 
 ### Initializing the Framework
 
-To initialize the framework, you need to import the `framework/mini-framework.js` file into your project. This enables you to set up the framework instance and initialize it with the inital state and routing configuration. A sample can be found in the `todoMVC/fwinstance.js` file.
+To initialize the framework, you need to import the `framework/mini-framework.js` file into your project. This enables you to set up the framework instance and initialize it with the inital state and routing configuration. A sample can be found in the `src/appConfig.js` file.
 
 ### Creating an Element
 
@@ -214,10 +214,10 @@ The framework is in the `framework` folder. It has the following structure:
 The todoMVC project is in the `todoMVC` folder. It has the following structure:
 
 - `app.js`: the main script file that runs the todoMVC app
-- `instance.js`: the framework instance that is shared between the files of the todoMVC app
-- `components\`: the components folder for the todoMVC app
+- `appConfig.js`: the App Config that is shared between the files of the todoMVC app
+- `core\`: the core folder for the todoMVC app
 
-The app and the components must import the framework instance from `instance.js` to use the framework.
+The app and the components must import the framework instance from `appConfig.js` to use the framework.
 
 ### Server
 

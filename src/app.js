@@ -1,7 +1,7 @@
-import { Footer } from "./components/footer.js";
-import { Header } from "./components/header.js";
-import { ToDo } from "./components/todos.js";
-import fw from "./instance.js";
+import { Footer } from "./core/footer.js";
+import { Header } from "./core/header.js";
+import {filters, ToDo } from "./core/todoComponent.js";
+import fw from "./appConfig.js";
 
 const App = (attrs = {}, children = []) =>
     fw.dom.createVirtualNode("section", {
