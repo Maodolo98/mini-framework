@@ -2,8 +2,7 @@
 
 A project that implements Abstracting the DOM Routing System, State Management and Event Handling, and has an example a `todoMVC` project using that framework.
 
-- [Task description](https://github.com/01-edu/public/tree/master/subjects/mini-framework/)
-- [Audit questions](https://github.com/01-edu/public/tree/master/subjects/mini-framework/audit)
+
 
 Before running, install the todoMVC css dependency with `npm install`.
 
